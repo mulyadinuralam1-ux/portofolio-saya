@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CV Mulyadi</title>
+
+<style>
+body {
+    font-family: 'Calibri', sans-serif;
+    margin: 0;
+    background: #eaeef2;
+}
+
+.container {
+    width: 900px;
+    margin: 30px auto;
+    display: flex;
+    background: white;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+/* SIDEBAR */
+.sidebar {
+    width: 35%;
+    background: #1f3a5f;
+    color: white;
+    padding: 25px;
+}
+
+.sidebar h2 {
+    border-bottom: 2px solid #fff;
+    padding-bottom: 5px;
+}
+
+/* CONTENT */
+.content {
+    width: 65%;
+    padding: 25px;
+}
+
+.header h1 {
+    margin: 0;
+    color: #1f3a5f;
+}
+
+/* WRAPPER BUTTON */
+.btn-group {
+    margin-top: 15px;
+}
+
+/* STYLE BUTTON */
+.btn {
+    display: inline-block;
+    margin: 5px;
+    padding: 10px 18px;
+    background: #1f3a5f;
+    color: white;
+    text-decoration: none;
+    border-radius: 25px;
+    font-size: 14px;
+    position: relative;
+    overflow: hidden;
+    transition: 0.3s;
+}
+
+/* warna berbeda */
+.btn.download { background: #2980b9; }
+.btn.wa { background: #27ae60; }
+.btn.email { background: #c0392b; }
+.btn.porto { background: #8e44ad; }
+
+/* hover */
+.btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 12px rgba(0,0,0,0.3);
+}
+
+/* ripple effect */
+.btn span {
+    position: absolute;
+    border-radius: 50%;
+    transform: scale(0);
+    animation: ripple 0.6s linear;
+    background: rgba(255,255,255,0.5);
+}
+
+@keyframes ripple {
+    to {
+        transform: scale(4);
+        opacity: 0;
+    }
+}
+
+/* SECTION */
+.section {
+    margin-top: 20px;
+}
+
+.section h2 {
+    color: #1f3a5f;
+    border-bottom: 2px solid #1f3a5f;
+}
+
+ul {
+    padding-left: 20px;
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+    <!-- KIRI -->
+    <div class="sidebar">
+        <h2>Data Pribadi</h2>
+        <p>Nama: Mulyadi</p>
+        <p>Lahir: Medan, 24 Juni 1994</p>
+        <p>Usia: 31 Tahun</p>
+        <p>Alamat:<br>Jl. Veteran Psr. IX Dusun VI-A<br>Jl. Rahmad Gg. Rahmad III</p>
+
+        <h2>Kontak</h2>
+        <p>HP: 081375600065</p>
+        <p>Email: mulyadinuralam1@gmail.com</p>
+    </div>
+
+    <!-- KANAN -->
+    <div class="content">
+
+        <div class="header">
+            <h1>MULYADI</h1>
+            <p>Curriculum Vitae</p>
+
+            <!-- TOMBOL -->
+            <div class="btn-group">
+                <a href="#" class="btn download">📄 Download CV</a>
+                <a href="https://wa.me/6281375600065" class="btn wa">📞 WhatsApp</a>
+                <a href="mailto:mulyadinuralam1@gmail.com" class="btn email">📧 Email</a>
+                <a href="#" class="btn porto">🌐 Portofolio</a>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>Pendidikan</h2>
+            <ul>
+                <li>SD Swasta PAB 4</li>
+                <li>MTs PAB 1</li>
+                <li>SMA Negeri 1 Labuhan Deli</li>
+            </ul>
+        </div>
+
+        <div class="section">
+            <h2>Pengalaman</h2>
+            <ul>
+                <li>Administrasi SD PAB 4</li>
+                <li>Magang PT Pelindo I</li>
+                <li>Admin CCTV</li>
+            </ul>
+        </div>
+
+    </div>
+
+</div>
+
+<!-- SCRIPT RIPPLE -->
+<script>
+const buttons = document.querySelectorAll('.btn');
+
+buttons.forEach(btn => {
+    btn.addEventListener('click', function(e) {
+        const circle = document.createElement('span');
+        circle.style.left = e.offsetX + 'px';
+        circle.style.top = e.offsetY + 'px';
+        this.appendChild(circle);
+
+        setTimeout(() => circle.remove(), 600);
+    });
+});
+</script>
+
+</body>
+</html>
